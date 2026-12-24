@@ -15,6 +15,7 @@ export interface BrainConfig {
   enabled: boolean;
   provider: BrainProviderId;
   apiKey?: string;
+  openaiBaseUrl?: string;
   kimiApiKey?: string;
   kimiBaseUrl: string;
   kimiModel: string;
@@ -65,6 +66,7 @@ export function loadBrainConfig(enabledOverride?: boolean): BrainConfig {
   return {
     enabled: enabledOverride ?? booleanEnv("BIORICHE_BRAIN_ENABLED", false),
     apiKey: env("OPENAI_API_KEY"),
+    openaiBaseUrl: env("BIORICHE_BRAIN_OPENAI_BASE_URL") ?? env("OPENAI_BASE_URL"),
     provider: provider === "kimi" ? "kimi" : provider === "qwen" ? "qwen" : provider === "claude" ? "claude" : provider === "deepseek" ? "deepseek" : "openai",
     kimiApiKey: env("KIMI_API_KEY"),
     kimiBaseUrl: env("KIMI_BASE_URL") ?? "https://api.kimi.com/coding/v1",

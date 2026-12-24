@@ -62,6 +62,15 @@ export class OpenAIResponsesProvider implements BrainProvider {
     this.checkpoints = this.workspaceRoot ? new CheckpointStore(this.workspaceRoot) : undefined;
   }
 
+  private configureOpenAIEndpoint(): void {
+    if (!this.config.openaiBaseUrl) return;
+    const endpoint = new URL(this.config.openaiBaseUrl);
+    if (endpoint.protocol !== "http:" && endpoint.protocol !== "https:") {
+      throw new Error("BIORICHEBRAIN OpenAI-compatible endpoint must use HTTP or HTTPS.");
+    }
+    process.env.OPENAI_BASE_URL = endpoint.toString().replace(/\/$/, "");
+  }
+
   public async run(agent: BrainAgent, request: AgentRequest): Promise<string> {
     if (!this.config.apiKey) {
       throw new Error("BIORICHEBRAIN requires OPENAI_API_KEY at runtime; no key is stored in the repository.");
@@ -70,6 +79,7 @@ export class OpenAIResponsesProvider implements BrainProvider {
       throw new Error("GPT-6 Astra is disabled by default. Enable only for an explicitly approved critical task.");
     }
 
+    this.configureOpenAIEndpoint();
     setDefaultOpenAIKey(this.config.apiKey);
 
     const feedback = request.qaFeedback ? `\n\nQA feedback from the previous attempt:\n${request.qaFeedback}` : "";
@@ -142,6 +152,7 @@ export class OpenAIResponsesProvider implements BrainProvider {
   public async resumeCheckpoint(agent: BrainAgent, checkpointId: string): Promise<string> {
     if (!this.checkpoints) throw new Error("Checkpoint resume requires a workspace.");
     if (!this.config.apiKey) throw new Error("BIORICHEBRAIN requires OPENAI_API_KEY.");
+    this.configureOpenAIEndpoint();
     setDefaultOpenAIKey(this.config.apiKey);
     const checkpoint = await this.checkpoints.load(checkpointId);
     if (checkpoint.agent !== agent) throw new Error("Checkpoint belongs to a different agent.");
