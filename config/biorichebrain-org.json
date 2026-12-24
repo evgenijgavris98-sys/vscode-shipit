@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "company": "BIORICHEBRAIN",
+  "purpose": "Premium liquid supplements and cosmetics built around FermExtract technology",
+  "target_positions": 137,
+  "current_agent_role_definitions": 31,
+  "staffing_model": "137 logical org-chart positions backed by a smaller set of reusable agent profiles; workers are instantiated on demand and concurrency is budget-limited. This does not mean 137 always-on model sessions.",
+  "control_plane": {
+    "product": "Paperclip",
+    "repository": "https://github.com/paperclipai/paperclip",
+    "license": "MIT",
+    "responsibility": [
+      "org chart",
+      "goals and tasks",
+      "agent assignments",
+      "routines",
+      "budgets",
+      "approvals",
+      "audit and run history"
+    ]
+  },
+  "execution_plane": {
+    "product": "BIORICHEBRAIN",
+    "repository": "https://github.com/evgenijgavris98-sys/vscode-shipit",
+    "responsibility": [
+      "specialist prompts",
+      "OpenAI Agents SDK runtime",
+      "model routing",
+      "project memory",
+      "MCP tools",
+      "domain knowledge",
+      "QA and evidence checks"
+    ]
+  },
+  "departments": [
+    {
+      "id": "strategy_pmo",
+      "name": "Strategy & PMO",
+      "positions": 8,
+      "lead": "orchestrator",
+      "roles": [
+        "strategist",
+        "market_analyst",
+        "data_scientist"
+      ]
+    },
+    {
+      "id": "rd_lab",
+      "name": "R&D and Laboratory",
+      "positions": 22,
+      "lead": "lab_director",
+      "roles": [
+        "rd_chemist",
+        "data_scientist",
+        "recipe_validator"
+      ]
+    },
+    {
+      "id": "manufacturing",
+      "name": "Technology & Manufacturing",
+      "positions": 18,
+      "lead": "technologist",
+      "roles": [
+        "recipe_validator",
+        "supply_chain",
+        "qa_inspector"
+      ]
+    },
+    {
+      "id": "quality_regulatory",
+      "name": "Quality, Regulatory & Legal",
+      "positions": 14,
+      "lead": "regulatory_watchdog",
+      "roles": [
+        "legal_guard",
+        "qa_inspector",
+        "ocr_agent"
+      ]
+    },
+    {
+      "id": "product_brand",
+      "name": "Product, Brand & Design",
+      "positions": 10,
+      "lead": "brand_designer",
+      "roles": [
+        "label_designer",
+        "content_manager",
+        "zozh_specialist"
+      ]
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing & Content",
+      "positions": 16,
+      "lead": "content_manager",
+      "roles": [
+        "brand_designer",
+        "market_analyst",
+        "video_agent",
+        "video_director",
+        "video_scriptwriter",
+        "storyboard_agent",
+        "video_generator",
+        "voice_avatar_agent",
+        "video_editor",
+        "subtitle_localization",
+        "video_qa"
+      ]
+    },
+    {
+      "id": "sales_ecommerce",
+      "name": "Sales & E-commerce",
+      "positions": 14,
+      "lead": "sales_bot",
+      "roles": [
+        "market_analyst",
+        "content_manager",
+        "procurement_agent"
+      ]
+    },
+    {
+      "id": "customer_success",
+      "name": "Customer Success",
+      "positions": 8,
+      "lead": "customer_success",
+      "roles": [
+        "ocr_agent",
+        "zozh_specialist"
+      ]
+    },
+    {
+      "id": "supply_procurement",
+      "name": "Supply Chain & Procurement",
+      "positions": 8,
+      "lead": "supply_chain",
+      "roles": [
+        "procurement_agent",
+        "data_scientist"
+      ]
+    },
+    {
+      "id": "finance_admin",
+      "name": "Finance & Administration",
+      "positions": 7,
+      "lead": "strategist",
+      "roles": [
+        "data_scientist",
+        "legal_guard"
+      ]
+    },
+    {
+      "id": "ai_data_it",
+      "name": "AI Platform, Data & IT",
+      "positions": 11,
+      "lead": "devops",
+      "roles": [
+        "memory_engine",
+        "data_scientist",
+        "ocr_agent",
+        "qa_inspector"
+      ]
+    }
+  ],
+  "governance": {
+    "default_authority": "read_and_draft",
+    "approval_required_for": [
+      "external messages and publications",
+      "payments, purchases and subscriptions",
+      "regulatory filings and legal submissions",
+      "changes to formulas, process parameters or product claims",
+      "writes to canonical project memory",
+      "production deployment, destructive operations and credential changes"
+    ],
+    "policy": "Least privilege; separate read, draft, execute and approve; no shared personal credentials; secrets stored only in the control plane's secret store.",
+    "budget_policy": "Start with low concurrency and hard per-agent, per-project and company budgets. Increase only after measured quality and spend."
+  },
+  "integration_status": {
+    "selected_control_plane": "Paperclip",
+    "repository_access_checked": true,
+    "local_installation": "not performed; requires access to the user's computer or server",
+    "bridge": "design documented; HTTP adapter implementation and end-to-end verification remain pending",
+    "production_ready": false
+  }
+}
